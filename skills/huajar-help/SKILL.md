@@ -86,6 +86,7 @@ The default answer is `/huajar-stack:huajar-mode`, which runs most of the others
 | Bring a verification skill and its feature map back in line with the app | [`/huajar-stack:maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | Formally verify a race, invariant, or other property that tests rarely reach | [`/huajar-stack:create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`/huajar-stack:maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
+| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [`/huajar-stack:statechart`](../statechart/SKILL.md) |
 | Vet a performance number before reporting or acting on it | [`/huajar-stack:benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/huajar-stack:figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/huajar-stack:show-me-your-work`](../show-me-your-work/SKILL.md) |
@@ -93,6 +94,7 @@ The default answer is `/huajar-stack:huajar-mode`, which runs most of the others
 | Turn their own working habits into a personal mode skill | [`/huajar-stack:automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/huajar-stack:reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/huajar-stack:correct`](../correct/SKILL.md) |
+| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`/huajar-stack:no-prose`](../no-prose/SKILL.md) |
 | Find their way around huajar-stack | `/huajar-stack:huajar-help` |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
@@ -104,6 +106,7 @@ Close calls:
 - `/huajar-stack:interrogate` reviews the diff. `/huajar-stack:blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/huajar-stack:recall` rebuilds context across recent chats. `/huajar-stack:ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 - `/huajar-stack:figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
+- `/huajar-stack:correct` starts from recurring agent mistakes and encodes fixes. `/huajar-stack:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 Not in huajar-stack, or not from pstack:
 

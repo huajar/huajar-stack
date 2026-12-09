@@ -24,7 +24,7 @@ jobs:
       - name: Fetch the Reference
         run: |
           git init -q "$RUNNER_TEMP/reference"
-          git -C "$RUNNER_TEMP/reference" fetch -q --depth 1 https://github.com/cursor/plugins 9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc
+          git -C "$RUNNER_TEMP/reference" fetch -q --depth 1 https://github.com/cursor/plugins aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb
       - name: Check huajar-mode against the Reference
         run: node .github/scripts/check-reference.mjs --reference "$RUNNER_TEMP/reference" --checks reference
       - name: Keep map rows, the model defaults, and the text they copy in step

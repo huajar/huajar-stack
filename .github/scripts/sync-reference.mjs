@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 
 const REPO = join(import.meta.dirname, "../..");
-const PIN = "9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc";
+const PIN = "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb";
 const { values, positionals } = parseArgs({ options: { reference: { type: "string" } }, allowPositionals: true });
 if (!values.reference || !positionals.length) throw new Error("usage: sync-reference.mjs --reference <clone> <repo path>...");
 
