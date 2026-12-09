@@ -58,4 +58,4 @@ docs/guide/                   the guide
 
 ## Credits
 
-huajar-stack builds on [pstack](https://github.com/cursor/plugins/tree/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack) by Lauren Tan ([@poteto](https://x.com/poteto)), and follows it at a pinned commit, `9e278fe`. It runs its agy and codex seats on the Herdr app and its `hc` CLI. Files taken from pstack and its companion plugin cursor-team-kit keep their MIT notices in [LICENSE](LICENSE).
+huajar-stack builds on [pstack](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) by Lauren Tan ([@poteto](https://x.com/poteto)), and follows it at a pinned commit, `9e278fe`. It runs its agy and codex seats on the Herdr app and its `hc` CLI. Files taken from pstack and its companion plugin cursor-team-kit keep their MIT notices in [LICENSE](LICENSE).
