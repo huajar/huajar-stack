@@ -24,7 +24,7 @@ A CLI that is not installed, or whose command fails, adds no entries.
 
 ### 2. Load current state
 
-The default role-to-model mapping is the rule shape shown in step 5 below. If `~/.claude/rules/huajar-stack-models.md` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is neither in step 5 nor one of step 3's two `swarm mechanical` lines, such as `hardest tasks`, `architect runners`, `reflect tooling`, or `why investigators`, is from a retired role. Drop it. A `# quota cap` or `# local ceiling` line is from a retired setting. Drop it too.
+The default role-to-model mapping is the rule shape shown in step 5 below. If `~/.claude/rules/huajar-stack-models.md` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is neither in step 5 nor one of step 3's three lines with no default, such as `hardest tasks`, `architect runners`, `reflect tooling`, or `why investigators`, is from a retired role. Drop it. A `# quota cap` or `# local ceiling` line is from a retired setting. Drop it too.
 
 A rule without the `# defaults: 3` line comes from an older setup. That setup wrote a line for every role, so some of its values are old defaults, not choices. Before step 3, replace these values:
 
