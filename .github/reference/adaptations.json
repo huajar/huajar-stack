@@ -263,7 +263,7 @@
           "group": "K15"
         },
         {
-          "sentence": "Verification runs on the `swarm workers` model.",
+          "sentence": "Verification runs on the `swarm workers` model, unless you give setup a `verification` list, whose first entry from another vendor than the author's gives the `PASS`.",
           "group": "K15"
         },
         {
