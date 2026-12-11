@@ -55,8 +55,10 @@ Write the brief with the Write tool, with every field its playbook's brief names
 **Start an agy seat.** The model is the entry's text after `agy:`, which `agy models` lists whole, such as `gemini-4-neon-xhigh`:
 
 ```
-hc run --bg --json --rm --outlive-parent --name <name> --cwd '<path>' --label 'huajar.run=<run>' --label 'huajar.unit=<unit>' --label 'huajar.role=seat' --label 'huajar.report=<path>/.huajar/report.md' -- agy --model <model> --settings '<temp>/huajar-stack/<run>/<unit>.agy.json'
+hc run --bg --json --rm --outlive-parent --name <name> --cwd '<path>' --label 'huajar.run=<run>' --label 'huajar.unit=<unit>' --label 'huajar.role=seat' --label 'huajar.report=<path>/.huajar/report.md' -- agy --model <model> --mode auto --settings '<temp>/huajar-stack/<run>/<unit>.agy.json'
 ```
+
+`--mode auto` lets the seat edit, run git, commit, and run `hc send` without a prompt, which nobody would answer.
 
 Write the settings file first, with Write, never with `echo` or `printf`, which turn `\\` into `\` and leave invalid JSON: `{"trustedWorkspaces":["<path>"]}`, with the path in Windows form and each `\` written `\\`. With invalid JSON, agy exits at start with `exit_code` 1. It trusts the folder for this session only, so agy shows no trust dialog and saves nothing. Never answer the dialog with `hc keys`, which trusts the folder for good.
 
