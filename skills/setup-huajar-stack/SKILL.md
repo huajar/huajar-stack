@@ -18,7 +18,7 @@ Enumerate the model slugs you can run as an `Agent` subagent in this session. `A
 Then detect seats, models that another agent CLI runs in its own `hc` terminal, per `<huajar-stack>/skills/huajar-mode/references/seats.md`. Skip this when `HC_TERMINAL_ID` is empty. A seat entry is `<agent>:<model>-<effort>`.
 
 - `agy models` lists each id with its effort, such as `gemini-4-neon-xhigh` or `claude-opus-5-5-medium`. Each id makes the entry `agy:<id>`.
-- `codex debug models` prints JSON. Each model whose `visibility` is `list` makes one entry per effort in its `supported_reasoning_levels`, such as `codex:gpt-6.2-sol-high`.
+- `codex debug models` prints JSON. Each model whose `visibility` is `list` makes one entry per effort in its `supported_reasoning_levels`, such as `codex:gpt-6.2-sol-high`. Each also has an unsandboxed form, such as `codex-unsandboxed:gpt-6.2-sol-high`, for a role whose checks need Docker, per seats.md. Write it only when the user picks it.
 
 A CLI that is not installed, or whose command fails, adds no entries.
 
