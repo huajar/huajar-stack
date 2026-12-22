@@ -1,6 +1,6 @@
 # Seats
 
-Use this reference when a role entry is written `<agent>:<model>-<effort>`, with `agent` `agy` or `codex`. Such an entry runs as a seat: that CLI in its own `hc` terminal, with a brief and a report, under the rules of [`worker.md`](../worker.md). The Herdr app shows the seat once, as a sub-agent of the terminal that started it. A seat's vendor is its model's, so `agy:claude-opus-5-5-medium` counts as Claude in a vendor check. Every other role runs as an `Agent` call, per the map. This reference was measured on Windows only. Read IDs from each command's JSON result. Never predict them.
+Use this reference when a role entry is written `<agent>:<model>-<effort>`, with `agent` `agy`, `codex`, or `codex-unsandboxed`. Such an entry runs as a seat: that CLI in its own `hc` terminal, with a brief and a report, under the rules of [`worker.md`](../worker.md). The Herdr app shows the seat once, as a sub-agent of the terminal that started it. A seat's vendor is its model's, so `agy:claude-opus-5-5-medium` counts as Claude in a vendor check. Every other role runs as an `Agent` call, per the map. This reference was measured on Windows only. Read IDs from each command's JSON result. Never predict them.
 
 ## Contents
 
@@ -48,7 +48,7 @@ Write the brief with the Write tool, with every field its playbook's brief names
 
 ## 4. agy and codex seats
 
-**Before the first codex seat.** Check that `~/.codex/config.toml` sets `prefer_mxc = true` under `[features]` and that `~/.codex/rules/hc.rules` holds `prefix_rule(pattern=["hc", "send"], decision="allow")`. The rule lets a command that starts with `hc send` leave the sandbox, because `hc`'s pipe is outside it. If either is missing, tell the user and drop the seat. Never edit codex's config yourself.
+**Before the first codex seat.** Check that `~/.codex/config.toml` sets `prefer_mxc = true` under `[features]` and that `~/.codex/rules/hc.rules` holds `prefix_rule(pattern=["hc", "send"], decision="allow")`. The rule lets a command that starts with `hc send` leave the sandbox, because `hc`'s pipe is outside it. If either is missing, tell the user and drop the seat. Never edit codex's config yourself. A `codex-unsandboxed` seat skips this check.
 
 `<name>` is `<run>-<unit>`, matches `[a-z][a-z0-9_-]{0,31}`, and is unique among the terminals in `hc ls --all --json`. The seat gets no `herdr.space` or `herdr.tab` label, so it shows once, as a sub-agent in the coordinator's tree, and starts with recovery off. The `huajar.*` labels let a Herdr layout show runs, units, and reports, so keep their names. `--outlive-parent` keeps the seat running when the coordinator's program ends, and `--rm` lets step 6's `hc kill` remove the terminal.
 
@@ -72,6 +72,14 @@ hc run --bg --json --rm --outlive-parent --name <name> --cwd '<path>' --label 'h
 - `extends=":workspace"` keeps codex's default sandbox. The seat reads the whole disk, writes only in its folder, and runs no command outside it. The sandbox keeps `.git` read-only, and a linked worktree's git data sits outside the folder. So the four entries open the `.git` subfolders that a commit writes. Never add `--sandbox`, which turns the profile off.
 - Every commit prints `error: Unable to create '<G>/packed-refs.lock': Permission denied`. The commit and the branch update land anyway.
 - A seat that only reads drops the `filesystem` entries.
+
+**Start an unsandboxed codex seat.** A `codex-unsandboxed` entry splits like a `codex` entry. The sandbox blocks Docker: `docker version` exits 1 with `permission denied while trying to connect to the docker API`. So a role whose check needs Docker takes this entry:
+
+```
+hc run --bg --json --rm --outlive-parent --name <name> --cwd '<path>' --label 'huajar.run=<run>' --label 'huajar.unit=<unit>' --label 'huajar.role=seat' --label 'huajar.report=<path>/.huajar/report.md' -- codex --no-daemon -m <model> -c model_reasoning_effort=<effort> -c check_for_update_on_startup=false --dangerously-bypass-approvals-and-sandbox
+```
+
+`--dangerously-bypass-approvals-and-sandbox` turns off approvals and the sandbox, and codex shows `permissions: YOLO mode`. As with an agy seat, only the folder and the brief bound it. Start it only in a worktree or temp folder from step 2, never in the main checkout, and have the brief forbid push, merge, and integrating.
 
 **Send the brief.** Start the seat with no prompt, because `hc` reads a seat that got its prompt at start as idle before it begins. Run `hc wait <name> --timeout 120 --json` until it shows a status, then:
 
