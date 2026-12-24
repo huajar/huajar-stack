@@ -31,6 +31,14 @@ jobs:
         run: node .github/scripts/check-reference.mjs --checks map
       - name: Map every Cursor path the shipped text names
         run: node .github/scripts/check-cursor-paths.mjs
+      - name: Keep the two plugin manifests on one version
+        run: |
+          claude=$(jq -r .version .claude-plugin/plugin.json)
+          agy=$(jq -r .version .antigravity-plugin/plugin.json)
+          if [ "$claude" != "$agy" ]; then
+            echo "::error file=.antigravity-plugin/plugin.json::version is $agy, but .claude-plugin/plugin.json has $claude. Bump both."
+            exit 1
+          fi
       - name: Keep the map under the hook output cap
         run: |
           status=0

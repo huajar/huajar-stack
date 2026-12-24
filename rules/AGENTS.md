@@ -1,0 +1,1 @@
+Before you follow a huajar-stack skill, read `docs/harness/agy.md` in this plugin's folder, the parent of the folder that holds this rule, once per conversation. The skills use Cursor names, and that file maps them to agy. Where a skill says to read the Claude Code adapter, read that file instead.

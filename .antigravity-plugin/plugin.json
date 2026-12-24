@@ -1,0 +1,14 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "huajar-stack",
+  "displayName": "huajar-stack",
+  "version": "1.21.0",
+  "description": "Runs each task to a check, with a mode that picks the playbook and gives each parallel worker its own worktree.",
+  "author": {
+    "name": "Rodrigo Huajamaita",
+    "url": "https://github.com/huajar"
+  },
+  "repository": "https://github.com/huajar/huajar-stack",
+  "license": "MIT",
+  "logo": "assets/logo.svg"
+}

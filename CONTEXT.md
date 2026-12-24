@@ -23,7 +23,7 @@ A difference from the Reference that the environment forces, because pstack targ
 _Avoid_: customization, tweak
 
 **Map**:
-The tables in `docs/harness/claude-code.md` that map each Cursor name in a skill from pstack to Claude Code and the Herdr app. It extends pstack's Claude Code adapter. Its last table lists the pstack pieces huajar-stack leaves out.
+The tables in `docs/harness/claude-code.md` that map each Cursor name in a skill from pstack to Claude Code and the Herdr app. It extends pstack's Claude Code adapter. Its last table lists the pstack pieces huajar-stack leaves out. `docs/harness/agy.md` is the map for a session that runs in agy.
 _Avoid_: translation layer. pstack calls it the Claude Code adapter, and the line in each skill keeps that name.
 
 **Seat**:
