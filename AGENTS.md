@@ -8,7 +8,7 @@ Rules for agents that change this repository. [README.md](README.md) says what h
 - Never install pstack or cursor-team-kit, and never depend on them.
 - Keep the notices of pstack and Cursor in `LICENSE`.
 - Add nothing before a change needs it. No empty folders, no placeholders.
-- The repo root is the plugin root. Anything under `skills/`, `agents/`, or `hooks/` ships to every install, so it names no specific project, local path, or account.
+- The repo root is the plugin root. Anything under `skills/`, `agents/`, `hooks/`, or `rules/` ships to every install, so it names no specific project, local path, or account.
 - README.md describes only what exists. Update its Repository layout in the same pull request as the change.
 - Do not create a CLAUDE.md. Claude Code reads AGENTS.md only when no CLAUDE.md exists, and `claude plugin validate` warns about one at the plugin root.
 
@@ -46,7 +46,8 @@ When the operator corrects a mistake, fix it and add its rule here. A rule that 
 | --- | --- |
 | A file taken from pstack differs from the Reference only by listed Adaptations. | `check-reference.mjs --checks reference` |
 | Map rows, the model defaults, and the text they copy stay in step. | `check-reference.mjs --checks map` |
-| Every Cursor path in a Markdown file under `skills/`, `agents/`, `hooks/`, or `docs/guide/` has a row in the map that translates it. Any other text file there names no Cursor path, since it runs without the map. | `check-cursor-paths.mjs` |
+| Every Cursor path in a Markdown file under `skills/`, `agents/`, `hooks/`, or `docs/guide/` has a row in each map, `claude-code.md` and `agy.md`, that translates it. Any other text file there names no Cursor path, since it runs without the map. | `check-cursor-paths.mjs` |
+| Both plugin manifests carry one version. | the manifest version step in `validate.yml` |
 | The map fits under the hook output cap. | the hook output step in `validate.yml` |
 | The docs use the Herdr app and `hc`, never herdr 0.9 commands. | the herdr 0.9 step in `validate.yml` |
 | Outside a `SKILL.md`, the session id is `$CLAUDE_CODE_SESSION_ID`. | the session id step in `validate.yml` |
@@ -63,9 +64,9 @@ When the operator corrects a mistake, fix it and add its rule here. A rule that 
 
 ## Before you commit
 
-1. `claude plugin validate .` reports no errors.
+1. `claude plugin validate .` reports no errors, and so does `agy plugin validate .` when the change touches `.antigravity-plugin/`, `rules/`, `skills/`, or `agents/`. CI does not run agy.
 2. The check-reference command above passes.
 
 ## The bump PR
 
-Open a separate `chore: bump to <version>` pull request when what the plugin ships has changed since the last bump and installs should get it. Bump `version` in `.claude-plugin/plugin.json` once. Installs from GitHub update only when the version changes. Never set `version` in `marketplace.json`.
+Open a separate `chore: bump to <version>` pull request when what the plugin ships has changed since the last bump and installs should get it. Bump `version` once, in both `.claude-plugin/plugin.json` and `.antigravity-plugin/plugin.json`. Installs from GitHub update only when the version changes. Never set `version` in `marketplace.json`.
